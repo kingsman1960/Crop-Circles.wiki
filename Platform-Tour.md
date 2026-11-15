@@ -14,7 +14,7 @@ The landing page. It explains what the platform does, who it is for, and the fou
 
 Pick one of the three demo fields (F1 near Eppingen, F2 near Bad Rappenau, F3 near Schwaigern). The page answers: *what threatens the crops on this field, and what helps?*
 
-- **Four risk cards:** the planthopper and rubbery beet (SBR), soil washing away, dry summers and heat. Each card has a level (low / medium / high), the numbers for this field in plain words, what helps, and the source. Levels compare the field with the rest of the Kraichgau or with the last 10 years.
+- **Four risk cards:** the planthopper and rubbery beet (SBR), soil washing away, dry summers and heat. Each card has a level (low / medium / high), the numbers for this field in plain words, what helps, and the source. The planthopper level compares the field with the rest of the Kraichgau and names the nurseries touching the block; the weather levels are how often something happened in the last 10 years, with a range, not a forecast.
 - **Best match:** the rotation that fits the field best under standard priorities, with a link to *What to grow*.
 - **What grows on your block:** a map of the parcels with the crops the farmers declared, a year switch, and an optional layer showing where soil washes away most easily.
 - **Your soil:** fine soil (silt), water storage in the top metre, slope, and erosion class.
@@ -48,9 +48,9 @@ The page answers: *which wheat-after-beet fields should switch, and to what?*
 - **Key numbers:** hectares followed by wheat, number of nursery fields, fields that switch, the reduction in pressure, and how many beet fields remain under high pressure.
 - **The map:** every nursery and beet field in the region, before and after the switch. Clicking a dot opens that parcel's story: its rank, its pressure now and after, and every crop since 2017.
 - **The demo fields:** pressure on F1–F3 now and after the switch.
-- **What the switched fields grow:** pea or soybean where soil washes away easily or holds little water, maize where the land is flat and deep.
+- **What the switched fields grow:** pea where soil washes away easily, soybean where it is flat but holds little water, maize where it is flat and holds water well.
 - **The switch list:** the fields to switch, most important first, with the crop to grow instead of wheat and the reason. It downloads as CSV for the growers' meeting.
-- **Expert settings** (folded away): season (2018–2025), planthopper flight distance (0.5 / 1 / 2 km), how fields are chosen (best fields kind to soil and water, best fields for the planthopper only, or random), a same-effort comparison, and the check against a second crop map.
+- **Expert settings** (folded away): season (2018–2025), planthopper flight distance (0.25 / 0.5 / 1 km, default 0.5 km from the region test), how fields are chosen (best fields kind to soil and water, best fields for the planthopper only, or random), a same-effort comparison, and the check against a second crop map.
 
 ## How we know
 
@@ -58,6 +58,6 @@ For advisors, scientists and judges. Five tabs:
 
 - **Words explained:** a searchable glossary, and what each weather number means.
 - **Where the data comes from:** every dataset with years, resolution, use and licence.
-- **How it is worked out:** the method behind the plain words. See [[How it works|How-It-Works]].
+- **How it is worked out:** the method behind the plain words, and the region test in three charts (canopy change by season and neighbour, decline by distance to a nursery, the flight-distance fit). See [[How it works|How-It-Works]].
 - **Literature:** the sources cited on the cards.
 - **Use of AI:** how AI tools were used to build the platform. There is no AI at runtime.

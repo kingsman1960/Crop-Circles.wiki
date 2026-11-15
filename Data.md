@@ -14,7 +14,7 @@ Each chart in the app names its source, unit and period. The full list with year
 | MODIS NDVI | how green fields were each summer since 2001 |
 | ECOSTRESS | water stress of the plants and surface temperature |
 | SMAP | topsoil moisture right now |
-| HLS (Landsat + Sentinel-2) | this season's crops per parcel, bare-soil months, winter cover |
+| HLS (Landsat + Sentinel-2) | this season's crops per parcel, bare-soil months, winter cover; NDVI, GNDVI and NDRE of 3,476 beet parcel-seasons across the region for the planthopper test (read straight from the LP DAAC cloud-optimised files) |
 
 ## Other sources
 
@@ -24,9 +24,9 @@ Each chart in the app names its source, unit and period. The full list with year
 | DWD crop phenology | the crop calendar: sowing, emergence, harvest |
 | LGRB soil map BK50 | soil unit, erodibility, water storage |
 | SoilGrids 2.0 | soil texture |
-| Thünen crop type maps | crop of every parcel per year, 2017–2025: the planthopper nurseries |
+| Thünen crop type maps | crop of every parcel per year 2017–2022: the planthopper nurseries; a check for 2023–2025 |
 | DLR CropTypes v2.1 | a second crop map, to check the nurseries |
-| FIONA (InVeKoS) | parcel outlines and the crops farmers declared |
+| FIONA (InVeKoS) | parcel outlines (2022) and the crops farmers declared 2022–2025: the nurseries and beet of 2023–2025, and the roles in the planthopper test |
 | ESA CCI and C3S soil moisture | soil-moisture anomalies |
 | OpenStreetMap | the outlines of the three demo field blocks |
 

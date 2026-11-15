@@ -30,10 +30,10 @@ Python 3.11+. App: Streamlit, pandas, Altair (Vega-Lite charts), pydeck (deck.gl
 | folder | what |
 |---|---|
 | `app/` | `app.py` (theme, navigation), `views/` (one file per page), `data.py` (loaders, planner, ranking), `plain.py` (numbers into plain words), `i18n.py` (language, numbers, dates), `locales/` (UI text per language), `assets/` (styles, screenshots) |
-| `pipeline/` | `geo.py` (soil, slope, crop maps, map layers), `phenology.py` (crop calendar), `climate.py` (weather, indicators, scenarios, soil moisture, NDVI), `strategies.py` (rotation model and scores), `landscape.py` (crop sequence of every parcel, nurseries), `pressure.py` (the pressure maths, shared with the app), `hls.py` (this season from HLS, bare-soil months) |
+| `pipeline/` | `geo.py` (soil, slope, crop maps, map layers), `phenology.py` (crop calendar), `climate.py` (weather, indicators, scenarios, soil moisture, NDVI), `strategies.py` (rotation model and scores), `landscape.py` (crop sequence of every parcel, nurseries), `pressure.py` (the pressure maths, shared with the app), `hls.py` (this season from HLS, bare-soil months, NDVI / GNDVI / NDRE), `croptype.py` (the crop model behind it), `planthopper_region.py` (the region-wide edge test and flight-distance fit), `planthopper_edge_effect.py` (the earlier demo-block version, preliminary) |
 | `content/` | strategy cards and rule scores, crop calendars and model parameters, indicator texts, risk-card texts, glossary, sources; translations in `content/<lang>/` |
 | `crop-circles-data-prep/crop-circles-data-prep/` | fetch scripts (`prep/`), study area (`config/`), docs (`docs/`: PRD, plan, workflow, data catalog), data |
-| `submission/` | demo material and the log of AI-tool use |
+| `submission/` | demo material, the log of AI-tool use, the evidence report (`planthopper_region_report.pdf`, `python submission/planthopper_region_report.py`) |
 
 ## Run locally
 

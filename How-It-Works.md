@@ -6,7 +6,7 @@ The plain words on the platform rest on transparent rules and a simple model. Th
 
 **Nurseries.** A season *y* pairs two kinds of parcels. A *nursery* is a parcel with winter wheat in *y* that grew sugar beet in *y − 1*; this is where the young planthoppers spend the winter. The *targets* are the beet parcels of season *y*, which the adults reach in June.
 
-**Parcels and crops.** The parcel outlines come from the FIONA field register (2022, the only parcel map covering the whole area). Each parcel gets its crop for every year 2017–2025 from the Thünen 10 m satellite crop maps.
+**Parcels and crops.** The parcel outlines come from the FIONA field register (2022, the only parcel map covering the whole area). For the seasons 2023–2025 the crops are the farmers' own FIONA declarations (both the season and the year before are declared); for 2017–2022 each parcel gets its crop from the Thünen 10 m satellite crop maps. The Thünen map is kept as a check for 2023–2025: in 2024 it found 2,378 ha of nurseries where farmers declared 3,889 ha.
 
 **Pressure.** The pressure on a beet parcel *b* adds up all nurseries *n* around it, with nearer ones counting more:
 
@@ -15,7 +15,7 @@ P(b) = Σ  area(n) · exp( −distance(n, b) / r )
        n
 ```
 
-*r* is the mean flight distance of the adults. It is not in our sources, so it is a setting (0.5, 1 or 2 km), and results are shown for each value.
+*r* is the mean flight distance of the adults. It is not in our sources, so we measured it (§1b): the late-summer decline of beet next to nurseries fits r = 250–350 m best. The default is 0.5 km; 0.25 / 0.5 / 1 km can be set, and results are shown for each value.
 
 **Which fields switch.** The sum is linear, so the pressure removed by switching one nursery is exactly its own *impact*: the pressure it alone puts on all beet parcels. Nurseries are ranked, and they switch in that order until the chosen share of the nursery area is reached. There are three ways to rank:
 
@@ -33,20 +33,44 @@ P(b) = Σ  area(n) · exp( −distance(n, b) / r )
 
 **Results.** Share of the planthopper pressure removed when the best-placed 20 % of the nursery area switches:
 
-| season | nursery area | r = 0.5 km | r = 1 km | r = 2 km |
-|---|---|---|---|---|
-| 2018 | 6,140 ha | 36 % | 32 % | 32 % |
-| 2019 | 6,432 ha | 37 % | 35 % | 33 % |
-| 2020 | 5,799 ha | 36 % | 32 % | 31 % |
-| 2021 | 5,473 ha | 37 % | 32 % | 30 % |
-| 2022 | 4,878 ha | 38 % | 35 % | 32 % |
-| 2023 | 4,533 ha | 43 % | 37 % | 33 % |
-| 2024 | 2,378 ha | 36 % | 32 % | 31 % |
-| 2025 | 4,231 ha | 36 % | 32 % | 30 % |
+| season | crop source | nursery area | r = 0.25 km | r = 0.5 km | r = 1 km |
+|---|---|---|---|---|---|
+| 2018 | Thünen | 6,140 ha | 43 % | 36 % | 32 % |
+| 2019 | Thünen | 6,432 ha | 42 % | 37 % | 35 % |
+| 2020 | Thünen | 5,799 ha | 43 % | 36 % | 32 % |
+| 2021 | Thünen | 5,473 ha | 44 % | 37 % | 32 % |
+| 2022 | Thünen | 4,878 ha | 45 % | 38 % | 35 % |
+| 2023 | declared | 4,903 ha | 45 % | 37 % | 33 % |
+| 2024 | declared | 3,889 ha | 43 % | 37 % | 33 % |
+| 2025 | declared | 4,257 ha | 44 % | 37 % | 32 % |
 
-The same area picked at random removes about 20 %. The answer hardly depends on the unknown flight distance.
+The same area picked at random removes about 20 %. The answer hardly depends on the flight distance.
 
-**Second opinion.** The DLR CropTypes v2.1 maps (Sentinel-1 + Sentinel-2, made independently of Thünen) confirm 93–95 % of the Thünen nursery area parcel by parcel. In 2025, where the Thünen map is still preliminary, the figure is 84 %. The planner gives similar results on both maps, so the plan does not depend on one map.
+**Second opinion.** The DLR CropTypes v2.1 maps (Sentinel-1 + Sentinel-2, made independently) confirm 90–96 % of the nursery area parcel by parcel; in 2025, where the maps are still preliminary, 83 %. The planner gives similar results on every source, so the plan does not depend on one map.
+
+## 1b. The region test: is the nursery effect real, and how far does it reach?
+
+The planner rests on a published rule (no winter wheat straight after beet) and on an unknown flight distance. Both were checked on the landscape itself, with a sample large enough to carry the answer.
+
+**Sample.** Every declared sugar-beet parcel in the Kraichgau bbox for 2023–2025 (2,500–2,900 a season). Each parcel's role comes from the farmers' declarations and boundary-to-boundary distances: *next to a nursery* (< 50 m from wheat after beet), *control* (< 50 m from other winter wheat and ≥ 200 m from any nursery), or in between. After the cloud filter: **3,476 parcel-seasons** in 383 two-kilometre cells.
+
+**Measurement.** HLS S30 v2.0 (Sentinel-2 only, for its red-edge band): NDVI, GNDVI and NDRE in two windows, June 1–25 (closing canopy) and August 15 – September 10 (peak SBR yellowing, before lifting). The granules are found with the CMR search and read straight from the LP DAAC cloud-optimised GeoTIFFs for the window that covers the parcels (`prep/fetch_hls_region.py`; 35 minutes for three seasons, only parcel statistics on disk). A parcel's value is the mean of its pure 30 m pixels; the outcome is late summer minus June.
+
+**Test.** One observation per parcel and season. OLS: change ~ next-to-nursery + June value + season (+ K·S erosion factor + plant-available water from BK50 / NASADEM, + log distance to any field edge + parcel size as a robustness check), standard errors clustered by 2 km cell. Placebo: the June level itself.
+
+| index | effect of a nursery next door on the June → late-summer change | with soil | p |
+|---|---|---|---|
+| NDVI | −0.035 | −0.034 | < 0.001 |
+| GNDVI | −0.023 | −0.021 | < 0.001 |
+| NDRE | −0.029 | −0.027 | < 0.001 |
+
+The sign is the same in every index and in each season (NDRE 2023 −0.050, 2024 −0.056, 2025 −0.014). The June level is not worse next to a nursery (+0.01), so this is a decline, not a bad start.
+
+**Flight distance.** Fitting the change as e^(−distance to the nearest nursery / r) over every beet parcel, with r profiled from 50 m to 3 km, the log-likelihood peaks at **350 m (band 250–500 m)**; with the generic edge effect and parcel size in the model, at 250 m (band 250–350 m). 50–100 m and 1 km or more fit clearly worse. By distance band, only beet within about 200 m of a nursery sits below the season mean. This is why the planner's default moved from 1 km to **0.5 km**.
+
+**What it is not.** An exposure–symptom association at landscape scale, consistent with the rotation rule and the vector's biology – not a measured SBR infection or sugar loss. Drought and Cercospora yellow beet too, management is unobserved, and the control parcels are still within the adults' reach, which biases the difference towards zero. The earlier demo-block version of this analysis (74 parcels around F1–F3, `pipeline/planthopper_edge_effect.py`) pointed the same way but did not survive a parcel-level test; it is kept as preliminary.
+
+Full report: `submission/planthopper_region_report.pdf` (`pipeline/planthopper_region.py` → `data/processed/planthopper_effect/region_summary.json`). The charts are on the app's *How we know* page.
 
 ## 2. Risk levels (*My field*)
 
@@ -54,7 +78,7 @@ Each of the four risk cards turns one or two numbers into a level (low / medium 
 
 | card | based on |
 |---|---|
-| planthopper and rubbery beet | how much wheat-after-beet lies around the field, ranked against all beet fields in the region; how much of it is on the farmer's own block |
+| planthopper and rubbery beet | how much wheat-after-beet lies within 0.5 km, ranked against all beet fields in the region; how much of it is on the farmer's own block; the nurseries touching the block (< 50 m) and the region test's result; the level's range over flight distance (0.25–1 km) and crop source (declarations, Thünen, DLR) |
 | soil washing away | slope and soil, and in how many of the last 10 years a downpour (> 20 L/m²) fell while beet rows were still open |
 | dry summers | water stored in the soil, and in how many of the last 10 summers it hardly rained for two weeks or more |
 | heat | days above 30 °C now against 1981–2010, and in how many of the last 10 years wheat had heat while flowering |
@@ -103,10 +127,11 @@ The rule was checked on the three demo fields:
 
 ## 5. Limits
 
-- The planner has **not been validated against SBR / Stolbur incidence**, because there are no public counts. Read it as a relative comparison, not a forecast.
-- The planthopper's flight distance is not known; it is a setting, and the result is shown for each value.
+- The planner has **not been validated against SBR / Stolbur incidence**, because there are no public counts. What has been checked (§1b) is the symptom: beet next to a nursery declines more by late summer. Read the planner as a relative comparison, not a forecast.
+- The planthopper's flight distance comes from that check (250–350 m best fit); it remains a setting, and the result is shown for each value.
+- The weather levels on *My field* are 10-year frequencies, not forecasts: in a 15-year hindcast the 10-year count did not predict the following year. Each count carries a 95 % range.
 - Weather thresholds are screening values.
-- Parcel outlines are from 2022. The Thünen 2025 map is preliminary, and its 2023 beet area is about half that of other years.
+- Parcel outlines are from 2022. Crops for 2023–2025 are the farmers' declarations; before that the Thünen map, whose 2025 edition is preliminary and whose 2024 edition under-detects nurseries (2,378 ha against 3,889 ha declared).
 - The HLS thresholds were chosen on the same parcels they are checked on; there is no held-out field.
 - The Thünen and DLR maps are both trained on farmers' declarations, so they are not fully independent.
 - Demo-field values are block averages. MODIS pixels (250 m) also see neighbouring parcels.
